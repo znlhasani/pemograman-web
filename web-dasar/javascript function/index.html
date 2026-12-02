@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktikum JavaScript Function & Object</title>
+</head>
+<body>
+    <h1>Praktikum JavaScript</h1>
+    <p>Muhammad Zainul Hasani</p>
+
+    <script>
+        function sum(...angka) {
+            return angka.reduce((total, nilai) => total + nilai, 0);
+        }
+
+        function Person(nama, nim) {
+            this.nama = nama;
+            this.nim = nim;
+        }
+
+        const mhs1 = new Person("doni", "1234");
+        console.log(mhs1);
+
+        class Car {
+            constructor(nama) {
+                this.nama = nama;
+            }
+        }
+
+        Car.prototype.model = function() {
+            console.log(this.nama);
+        }
+
+        const car1 = new Car("BMW");
+        console.log(car1);
+
+        const total = sum(1, 2, 3, 4, 5);
+        console.log(total);
+
+        function outerFunction(outerVariabel) {
+            return function innerFunction(innerVariabel) {
+                console.log(outerVariabel, innerVariabel);
+            }
+        }
+
+        outerFunction("outside")("inside");
+
+        (function() {
+            console.log("menjalankan fungsi immediately");
+        })();
+
+        function faktorial(n) {
+            if (n === 0) {
+                return 1;
+            }
+            return n * faktorial(n - 1);
+        }
+
+        console.log(faktorial(5));
+
+        async function fetchData(url) {
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        fetchData('https://jsonplaceholder.typicode.com/posts')
+            .then(data => console.log(data))
+            .catch(error => console.error(error));
+
+        function* generatorFunction() {
+            yield 1;
+            yield 2;
+            yield 3;
+        }
+
+        const generator = generatorFunction();
+        console.log(generator.next().value);
+        console.log(generator.next().value);
+        console.log(generator.next().value);
+
+        const mhs = {
+            nama: 'doni',
+            dataMhs() {
+                console.log(`Data Mahasiswa : ${this.nama}`);
+            }
+        }
+
+        mhs.dataMhs();
+
+        Person.prototype.sayHello = function() {
+            console.log(`Nama Mahasiswa : ${this.nama}`);
+        }
+        mhs1.sayHello();
+    </script>
+</body>
+</html>
